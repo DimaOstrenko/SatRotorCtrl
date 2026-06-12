@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/ky2td/.pico-sdk/sdk/2.2.0/lib/cyw43-driver/src/**)"
+    ]
+  }
+}

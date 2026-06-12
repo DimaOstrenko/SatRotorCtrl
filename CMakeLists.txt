@@ -35,24 +35,39 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(SatRotorCtrl SatRotorCtrl.c)
+add_executable(SatRotorCtrl
+        SatRotorCtrl.c
+        web_server.c
+        mongoose.c
+)
 
 pico_set_program_name(SatRotorCtrl "SatRotorCtrl")
-pico_set_program_version(SatRotorCtrl "0.1")
+pico_set_program_version(SatRotorCtrl "0.2")
 
 # USB CDC for debug terminal; UART stdio disabled
 pico_enable_stdio_uart(SatRotorCtrl 0)
 pico_enable_stdio_usb(SatRotorCtrl 1)
 
-# Add the standard library to the build
 target_link_libraries(SatRotorCtrl
         pico_stdlib
         hardware_watchdog
+        pico_cyw43_arch_none
+        pico_unique_id
+        pico_rand
 )
 
-# Add the standard include files to the build
 target_include_directories(SatRotorCtrl PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+)
+# MG_ARCH is defined in mongoose_config.h (numeric 11 = MG_ARCH_PICOSDK)
+
+# Redirect cyw43_delay_ms/us to our busy_wait wrapper (see SatRotorCtrl.c)
+target_link_options(SatRotorCtrl PRIVATE
+    -Wl,--wrap=cyw43_delay_ms
+    -Wl,--wrap=cyw43_delay_us
+    -Wl,--wrap=cyw43_spi_init
+    -Wl,--wrap=read_reg_u32_swap
+    -Wl,--wrap=cyw43_arch_init
 )
 
 pico_add_extra_outputs(SatRotorCtrl)
