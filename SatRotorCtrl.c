@@ -1,6 +1,6 @@
 /*
  * SatRotorCtrl - Satellite Rotor Controller
- * Target: Raspberry Pi Pico W (RP2040)
+ * Target: Raspberry Pi Pico 2 W (RP2350)
  *
  * Step 2: Mongoose web server + WiFi (lazy init)
  */
@@ -159,7 +159,7 @@ static void cmd_help(void)
 
 static void cmd_version(void)
 {
-    printf("SatRotorCtrl v%s  (RP2040 Pico W)\r\n", VERSION_STR);
+    printf("SatRotorCtrl v%s  (RP2350 Pico 2 W)\r\n", VERSION_STR);
 }
 
 static void cmd_status(void)
@@ -400,7 +400,7 @@ static void print_banner(bool wdog_reboot)
     printf("\r\n\r\n");
     printf("========================================\r\n");
     printf("  SatRotorCtrl v%s\r\n", VERSION_STR);
-    printf("  Raspberry Pi Pico W  /  RP2040\r\n");
+    printf("  Raspberry Pi Pico 2 W  /  RP2350\r\n");
     printf("========================================\r\n");
     if (wdog_reboot)
         printf("  [!] Restarted by watchdog\r\n");

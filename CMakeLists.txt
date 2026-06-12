@@ -23,7 +23,7 @@ if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
 # ====================================================================================
-set(PICO_BOARD pico_w CACHE STRING "Board type")
+set(PICO_BOARD pico2_w CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
@@ -58,6 +58,12 @@ target_link_libraries(SatRotorCtrl
 
 target_include_directories(SatRotorCtrl PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+)
+
+# Default stack is 2 KB; Mongoose + TinyUSB + CYW43 IRQs need more headroom.
+# 0x1000 is the max that fits the RP2350 SCRATCH_Y bank where crt0 puts the stack.
+target_compile_definitions(SatRotorCtrl PRIVATE
+        PICO_STACK_SIZE=0x1000
 )
 # MG_ARCH is defined in mongoose_config.h (numeric 11 = MG_ARCH_PICOSDK)
 
